@@ -235,57 +235,97 @@ h2 {
     color: var(--muted);
 }
 
+.pub-alt-title {
+    margin: -0.15rem 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
 .toggle-btn-pub {
     display: inline-block;
-    margin-top: 0.85rem;
+    margin-top: 0.95rem;
     font-family: var(--sans);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px solid rgba(31, 58, 95, 0.35);
-    padding-bottom: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
     cursor: pointer;
     user-select: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .toggle-btn-pub:hover {
-    color: var(--accent-hover);
-    border-bottom-color: currentColor;
+    color: var(--ink);
+    border-bottom-color: var(--rule-strong);
 }
 
 .publication-content {
     max-height: 0;
+    opacity: 0;
     overflow: hidden;
-    transition: max-height 0.45s ease-out, padding 0.45s ease-out;
+    transition: max-height 0.5s ease, opacity 0.35s ease, margin 0.35s ease, padding 0.35s ease;
 }
 
 .publication-content.expanded {
-    max-height: 1200px;
-    padding: 1.1rem 1.25rem;
-    margin-top: 1rem;
-    background: var(--paper-alt);
-    border-left: 2px solid var(--rule-strong);
+    max-height: 2400px;
+    opacity: 1;
+    margin-top: 1.35rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--rule);
 }
 
-.publication-content p {
-    font-size: 0.97rem;
-    line-height: 1.8;
-    margin-bottom: 0.85rem;
+.pub-meta {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
 }
 
-.publication-content p:last-child {
-    margin-bottom: 0;
+.pub-row {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.25rem;
+    align-items: baseline;
 }
 
-.publication-content .contributors span {
+.pub-label {
+    font-family: var(--sans);
+    font-size: 0.66rem;
     font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pub-value {
+    font-size: 0.95rem;
+    line-height: 1.6;
     color: var(--ink-soft);
 }
 
-.publication-content .abstract strong {
+.pub-value .pub-self {
+    font-weight: 600;
     color: var(--ink);
+}
+
+.publication-content p.abstract {
+    margin: 0 0 1.35rem;
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    text-align: justify;
+}
+
+.publication-content p.abstract:last-child {
+    margin-bottom: 0;
+}
+
+.publication-content p.abstract .pub-label {
+    display: block;
+    margin-bottom: 0.4rem;
 }
 
 /* ---------- Blog list ---------- */
