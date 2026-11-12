@@ -270,12 +270,28 @@ h2 {
 
 .publication-content {
     display: none;
-    margin-top: 1.25rem;
+    margin-top: 1.15rem;
     padding-left: 2.25rem;
 }
 
+/* 固定高度的小窗口：内容在窗口内滚动，避免展开时整页被撑开 */
 .publication-content.expanded {
     display: block;
+    max-height: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.9rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+}
+
+.publication-content.expanded::-webkit-scrollbar {
+    width: 4px;
+}
+
+.publication-content.expanded::-webkit-scrollbar-thumb {
+    background: var(--rule-strong);
+    border-radius: 2px;
 }
 
 .pub-meta {
