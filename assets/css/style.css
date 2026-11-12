@@ -20,7 +20,7 @@
     --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
     --measure: 44rem;
-    --measure-wide: 66rem;
+    --measure-wide: 76rem;
     --gutter: 1.5rem;
 }
 
@@ -269,18 +269,13 @@ h2 {
 }
 
 .publication-content {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease, opacity 0.35s ease, margin 0.35s ease, padding 0.35s ease;
+    display: none;
+    margin-top: 1.25rem;
+    padding-left: 2.25rem;
 }
 
 .publication-content.expanded {
-    max-height: 2400px;
-    opacity: 1;
-    margin-top: 1.35rem;
-    padding-top: 1.35rem;
-    border-top: 1px solid var(--rule);
+    display: block;
 }
 
 .pub-meta {
