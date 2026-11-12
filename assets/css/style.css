@@ -20,6 +20,7 @@
     --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
     --measure: 44rem;
+    --measure-wide: 66rem;
     --gutter: 1.5rem;
 }
 
@@ -46,8 +47,12 @@ body {
 }
 
 .container {
-    width: min(100% - (2 * var(--gutter)), var(--measure));
+    width: min(100% - (2 * var(--gutter)), var(--measure-wide));
     margin-inline: auto;
+}
+
+.container--narrow {
+    width: min(100% - (2 * var(--gutter)), var(--measure));
 }
 
 /* ---------- Typography ---------- */
@@ -187,7 +192,7 @@ h2 {
 }
 
 .about-content {
-    max-width: 40rem;
+    max-width: 42rem;
 }
 
 /* ---------- Publications ---------- */
@@ -605,6 +610,70 @@ footer {
 
 footer p {
     margin: 0;
+}
+
+/* ---------- Wide layout ---------- */
+
+@media (min-width: 900px) {
+    /* 页头改为单行：姓名在左，导航在右 */
+    header .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 2.5rem;
+        align-items: center;
+    }
+
+    header h1 {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    header .subtitle {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0.3rem;
+    }
+
+    header nav {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    header nav ul {
+        margin: 0;
+    }
+
+    /* 正文区改为左标签 + 右内容的栏式排版 */
+    section {
+        padding: 3.75rem 0;
+    }
+
+    section .container {
+        display: grid;
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        column-gap: 3.5rem;
+        align-items: start;
+    }
+
+    section .container > h2 {
+        grid-column: 1;
+        grid-row: 1;
+        position: sticky;
+        top: 7.5rem;
+        margin: 0.2rem 0 0;
+        padding: 0;
+        border-bottom: none;
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    section .container > *:not(h2) {
+        grid-column: 2;
+    }
 }
 
 /* ---------- Responsive ---------- */
