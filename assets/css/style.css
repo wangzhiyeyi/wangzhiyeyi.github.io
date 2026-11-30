@@ -123,6 +123,9 @@ a:hover {
 }
 
 /* 用 mask 着色，使图标取文字颜色而非品牌色 */
+/* vertical-align 不用 middle：middle 对齐的是小写字母的一半高度，标签全大写。
+   让图标中心落在基线上方 0.36em（Inter 的大写字母中线）：
+   图标半高 0.4rem，所以底边在基线下方 0.4rem - 0.36em 处 */
 .profile-link::before {
     content: "";
     display: inline-block;
@@ -130,7 +133,7 @@ a:hover {
     height: 0.8rem;
     margin-right: 0.4em;
     background-color: currentColor;
-    vertical-align: middle;
+    vertical-align: calc(0.36em - 0.4rem);
 }
 
 .profile-link--orcid::before {
@@ -880,6 +883,7 @@ footer p {
         width: 1.25rem;
         height: 1.25rem;
         margin-right: 0;
+        vertical-align: middle;
     }
 
     /* 取各站点的品牌色 */
