@@ -96,31 +96,6 @@ a:hover {
 
 /* ---------- Header ---------- */
 
-.profile-links {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-top: 0.75rem;
-}
-
-.profile-link {
-    display: inline-flex;
-    color: var(--muted);
-    border-bottom: none;
-    transition: color 0.15s ease;
-}
-
-.profile-link:hover {
-    color: var(--ink);
-    border-bottom-color: transparent;
-}
-
-.profile-link svg {
-    display: block;
-    width: 1.05rem;
-    height: 1.05rem;
-}
-
 header {
     position: sticky;
     top: 0;
@@ -713,15 +688,9 @@ footer p {
         margin-top: 0.3rem;
     }
 
-    header .profile-links {
-        grid-column: 1;
-        grid-row: 3;
-        margin-top: 0.55rem;
-    }
-
     header nav {
         grid-column: 2;
-        grid-row: 1 / span 3;
+        grid-row: 1 / span 2;
     }
 
     header nav ul {
