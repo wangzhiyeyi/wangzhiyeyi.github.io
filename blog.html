@@ -11,13 +11,11 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page-type="posts-page">
+    <!-- 页头由 assets/js/nav-script.js 统一渲染 -->
     <header>
-        <div class="container">
-            <h1><a href="index.html">Zhi WANG (王治)</a></h1>
-            <p class="subtitle">Ph.D. in Accounting</p>
-            <nav id="mainNav"></nav>
-        </div>
+        <div class="container"></div>
     </header>
+    <script src="assets/js/nav-script.js"></script>
 
     <main>
         <section id="posts" class="section">
@@ -39,30 +37,11 @@
         </div>
     </footer>
 
-    <script src="assets/js/nav-script.js"></script>
     <script src="assets/js/articles-script.js"></script>
     <script src="assets/js/top-button.js"></script>
     <script>
         // 自动填充年份
         document.getElementById('year').textContent = new Date().getFullYear();
-        
-        // 生成导航栏的函数
-        function renderNavigation() {
-            const navContainer = document.getElementById('mainNav');
-            if (navContainer) {
-                navContainer.innerHTML = `
-                    <ul>
-                        <li><a href="index.html#about" class="nav-link">About</a></li>
-                        <li><a href="blog.html" class="nav-link active">Blog</a></li>
-                        <li><a href="index.html#research" class="nav-link">Publication</a></li>
-                        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-                    </ul>
-                `;
-            }
-        }
-        
-        // 页面加载完成后渲染导航栏
-        document.addEventListener('DOMContentLoaded', renderNavigation);
     </script>
 </body>
 </html>
