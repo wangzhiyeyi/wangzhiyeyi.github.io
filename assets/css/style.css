@@ -96,29 +96,41 @@ a:hover {
 
 /* ---------- Header ---------- */
 
+/* 学术档案图标：与副标题同排，细竖线分隔，默认随文字单色，悬停转墨色 */
 .profile-links {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    margin-top: 0.7rem;
+    margin-left: 0.2rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--rule-strong);
+    line-height: 1;
 }
 
-.profile-links a {
-    display: inline-flex;
+.profile-link {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    background-color: currentColor;
+    color: inherit;
     border-bottom: none;
-    opacity: 0.85;
-    transition: opacity 0.15s ease;
+    transition: color 0.15s ease;
 }
 
-.profile-links a:hover {
-    opacity: 1;
+.profile-link:hover {
+    color: var(--ink);
     border-bottom-color: transparent;
 }
 
-.profile-links img {
-    display: block;
-    width: 18px;
-    height: 18px;
+/* 用 mask 着色，使图标取文字颜色而非品牌色 */
+.profile-link--orcid {
+    -webkit-mask: url("../icons/orcid.svg") center / contain no-repeat;
+    mask: url("../icons/orcid.svg") center / contain no-repeat;
+}
+
+.profile-link--scholar {
+    -webkit-mask: url("../icons/google-scholar.svg") center / contain no-repeat;
+    mask: url("../icons/google-scholar.svg") center / contain no-repeat;
 }
 
 header {
@@ -147,6 +159,9 @@ header h1 a:hover {
 }
 
 header .subtitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     margin: 0.4rem 0 0;
     font-family: var(--sans);
     font-size: 0.72rem;
@@ -713,16 +728,9 @@ footer p {
         margin-top: 0.3rem;
     }
 
-    /* 图标与副标题同排，避免页头多出一行 */
-    header .profile-links {
-        grid-column: 1;
-        grid-row: 3;
-        margin-top: 0.5rem;
-    }
-
     header nav {
         grid-column: 2;
-        grid-row: 1 / span 3;
+        grid-row: 1 / span 2;
     }
 
     header nav ul {
