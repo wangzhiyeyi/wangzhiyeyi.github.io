@@ -108,11 +108,9 @@ a:hover {
     color: var(--rule-strong);
 }
 
-/* 图标 + 文字标签：图标约为大写字母高度的 1.5 倍，随文字基线排布 */
+/* 图标 + 文字标签：图标为行内块并用 vertical-align 对齐字母中线，标签与副标题共用同一基线 */
 .profile-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
+    display: inline;
     color: inherit;
     border-bottom: none;
     white-space: nowrap;
@@ -127,10 +125,12 @@ a:hover {
 /* 用 mask 着色，使图标取文字颜色而非品牌色 */
 .profile-link::before {
     content: "";
-    flex: none;
+    display: inline-block;
     width: 0.8rem;
     height: 0.8rem;
+    margin-right: 0.4em;
     background-color: currentColor;
+    vertical-align: middle;
 }
 
 .profile-link--orcid::before {
@@ -168,8 +168,8 @@ header h1 a:hover {
     color: var(--ink);
 }
 
-header .subtitle {
-    margin: 0.45rem 0 0;
+/* 副标题与档案链接共用的字体规格 */
+.header-meta {
     line-height: 1.5;
     font-family: var(--sans);
     font-size: 0.72rem;
@@ -177,6 +177,18 @@ header .subtitle {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
+}
+
+header .subtitle {
+    margin: 0.45rem 0 0;
+}
+
+/* 中等宽度：副标题与链接排成一行 */
+@media (min-width: 641px) and (max-width: 899px) {
+    .header-meta .subtitle,
+    .header-meta .profile-item {
+        display: inline;
+    }
 }
 
 nav ul {
@@ -717,30 +729,42 @@ footer p {
 /* ---------- Wide layout ---------- */
 
 @media (min-width: 900px) {
-    /* 页头改为单行：姓名在左，导航在右 */
-    /* 页头两行：第一行姓名 + 导航（基线对齐），第二行副标题 + 档案链接 */
+    /* 页头两行：第一行姓名 + 导航，第二行副标题 + 档案链接；同行元素一律基线对齐 */
     header .container {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        column-gap: 2.5rem;
-        align-items: center;
+        grid-template-columns: max-content max-content max-content minmax(0, 1fr);
+        align-items: baseline;
     }
 
     header h1 {
-        grid-column: 1;
+        grid-column: 1 / 4;
         grid-row: 1;
+    }
+
+    header .header-meta {
+        display: contents;
     }
 
     header .subtitle {
         grid-column: 1;
         grid-row: 2;
-        margin-top: 0.4rem;
+        margin-top: 0.15rem;
+    }
+
+    header .profile-item--orcid {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    header .profile-item--scholar {
+        grid-column: 3;
+        grid-row: 2;
     }
 
     header nav {
-        grid-column: 2;
+        grid-column: 4;
         grid-row: 1;
-        align-self: baseline;
+        justify-self: end;
     }
 
     header nav ul {
@@ -799,12 +823,72 @@ footer p {
         backdrop-filter: none;
     }
 
+    /* 手机：彩色图标与姓名同行，文字标签隐藏 */
+    header .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "name orcid scholar"
+            "sub sub sub"
+            "nav nav nav";
+        column-gap: 1rem;
+        align-items: center;
+    }
+
     header h1 {
+        grid-area: name;
         font-size: 1.25rem;
     }
 
+    header .header-meta {
+        display: contents;
+    }
+
     header .subtitle {
+        grid-area: sub;
         margin-top: 0.35rem;
+    }
+
+    header nav {
+        grid-area: nav;
+    }
+
+    header .profile-item--orcid {
+        grid-area: orcid;
+    }
+
+    header .profile-item--scholar {
+        grid-area: scholar;
+    }
+
+    .profile-sep,
+    .profile-link span {
+        display: none;
+    }
+
+    .profile-link {
+        position: relative;
+    }
+
+    .profile-link::after {
+        content: "";
+        position: absolute;
+        inset: -0.75rem -0.5rem;
+    }
+
+    .profile-link::before {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-right: 0;
+    }
+
+    /* 取各站点的品牌色 */
+    .profile-link--orcid::before {
+        background-color: #a6ce39;
+    }
+
+    .profile-link--scholar::before {
+        background-color: #4285f4;
     }
 
     nav ul {
