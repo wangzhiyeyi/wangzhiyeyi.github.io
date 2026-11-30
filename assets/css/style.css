@@ -791,8 +791,12 @@ footer p {
         font-size: 1rem;
     }
 
+    /* 手机上页头不吸顶：吸顶会长期占掉约四分之一屏幕 */
     header {
+        position: static;
         padding: 1.2rem 0 1rem;
+        background: var(--paper);
+        backdrop-filter: none;
     }
 
     header h1 {
@@ -805,15 +809,86 @@ footer p {
 
     nav ul {
         gap: 1.15rem;
-        margin-top: 0.9rem;
+        margin-top: 0.6rem;
+    }
+
+    /* 用透明伪元素扩大点按区域，不改变外观 */
+    nav ul li a::after,
+    .toggle-btn-pub::after,
+    .back-link::after {
+        content: "";
+        position: absolute;
+        inset: -0.7rem -0.6rem;
+    }
+
+    nav ul li a,
+    .toggle-btn-pub,
+    .back-link {
+        position: relative;
     }
 
     section {
-        padding: 2.4rem 0;
+        padding: 2rem 0;
     }
 
     h2 {
         font-size: 1.35rem;
+        margin-bottom: 1rem;
+    }
+
+    .article-item,
+    .publication-item {
+        padding: 1.25rem 0;
+    }
+
+    /* 标题与首条内容之间不留双份留白 */
+    .article-item:first-child,
+    .publication-item:first-child {
+        padding-top: 0.25rem;
+    }
+
+    /* 详情在手机上完整展开，避免小窗口内的嵌套滚动 */
+    .publication-content {
+        padding-left: 0;
+    }
+
+    .publication-content.expanded {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .pub-row {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .article-meta {
+        line-height: 1.6;
+    }
+
+    /* 宽表格在自身内部横向滚动，不撑破页面；列有最小宽度，避免被压成一字一行 */
+    .markdown-content table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .markdown-content th,
+    .markdown-content td {
+        min-width: 6.25rem;
+        padding: 0.5rem;
+    }
+
+    .markdown-content pre {
+        padding: 1rem;
+    }
+
+    /* 长 DOI、长网址在窄屏内换行 */
+    .pub-value,
+    .contact-info a,
+    .markdown-content a {
+        overflow-wrap: anywhere;
     }
 
     .markdown-content h1 {
