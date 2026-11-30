@@ -96,6 +96,31 @@ a:hover {
 
 /* ---------- Header ---------- */
 
+.profile-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+}
+
+.profile-links a {
+    display: inline-flex;
+    border-bottom: none;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+
+.profile-links a:hover {
+    opacity: 1;
+    border-bottom-color: transparent;
+}
+
+.profile-links img {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
 header {
     position: sticky;
     top: 0;
@@ -688,9 +713,16 @@ footer p {
         margin-top: 0.3rem;
     }
 
+    /* 图标与副标题同排，避免页头多出一行 */
+    header .profile-links {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 0.5rem;
+    }
+
     header nav {
         grid-column: 2;
-        grid-row: 1 / span 2;
+        grid-row: 1 / span 3;
     }
 
     header nav ul {
