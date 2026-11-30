@@ -495,15 +495,10 @@ h2 {
 
 /* ---------- Article body ---------- */
 
-/* 文章页与 Blog 列表页共用左标签 + 右内容栏的版式；正文限宽以保持可读的行长。
-   用内边距而非标题的外边距留白，避免外边距合并后被返回链接的下边距吞掉；
-   留白量使文章标题的字形顶部与列表页首条标题对齐 */
+/* 文章页沿用左标签 + 右内容栏的栏式版式：section 内的非标题子元素都落在右栏，
+   所以内容左缘与 Blog 列表页对齐，无需页面自己的标签；正文限宽以保持可读的行长 */
 .post-content {
     max-width: var(--measure);
-}
-
-.post-content .markdown-content {
-    padding-top: calc(1.3rem + 2px);
 }
 
 .markdown-content {
@@ -994,9 +989,5 @@ footer p {
 
     .markdown-content h1 {
         font-size: 1.5rem;
-    }
-
-    .post-content .markdown-content {
-        padding-top: 0.25rem;
     }
 }
