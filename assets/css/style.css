@@ -474,8 +474,10 @@ h2 {
 
 /* ---------- Back link ---------- */
 
+/* 块级且宽度随内容：不受所在行的行高影响，在列表页与文章页的位置一致 */
 .back-link {
-    display: inline-block;
+    display: block;
+    width: fit-content;
     margin-bottom: 1.75rem;
     font-family: var(--sans);
     font-size: 0.73rem;
@@ -492,6 +494,17 @@ h2 {
 }
 
 /* ---------- Article body ---------- */
+
+/* 文章页与 Blog 列表页共用左标签 + 右内容栏的版式；正文限宽以保持可读的行长。
+   用内边距而非标题的外边距留白，避免外边距合并后被返回链接的下边距吞掉；
+   留白量使文章标题的字形顶部与列表页首条标题对齐 */
+.post-content {
+    max-width: var(--measure);
+}
+
+.post-content .markdown-content {
+    padding-top: calc(1.3rem + 2px);
+}
 
 .markdown-content {
     font-size: 1.0625rem;
@@ -981,5 +994,9 @@ footer p {
 
     .markdown-content h1 {
         font-size: 1.5rem;
+    }
+
+    .post-content .markdown-content {
+        padding-top: 0.25rem;
     }
 }
