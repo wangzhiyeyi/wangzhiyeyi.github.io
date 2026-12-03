@@ -208,10 +208,13 @@ html[data-theme="dark"] .theme-toggle::before {
     mask-image: url("../icons/moon.svg");
 }
 
-/* 文字放在固定宽度的盒子里（比 LIGHT 略宽），LIGHT 与 DARK 的宽度差异不会让图标左右跳动 */
+/* 文字放在固定宽度的盒子里，并让字母均匀铺满盒子：
+   LIGHT 与 DARK 的右端都与盒子的右缘对齐，图标和文字的位置不随切换变化 */
 .theme-toggle__label {
     display: inline-block;
-    min-width: 4.5em;
+    min-width: 4.25em;
+    text-align: justify;
+    text-align-last: justify;
 }
 
 header {
