@@ -170,12 +170,9 @@ a:hover {
     mask: url("../icons/google-scholar.svg") center / contain no-repeat;
 }
 
-/* 主题切换按钮：太阳或月亮图标 + 当前明暗的文字，字体规格与档案链接一致。
-   LIGHT 比 DARK 宽：按钮取较宽者的最小宽度、文字靠左，切换时图标不会左右跳动 */
+/* 主题切换按钮：太阳或月亮图标 + 当前明暗的文字，字体规格与档案链接一致 */
 .theme-toggle {
-    display: inline-block;
-    min-width: 3.85rem;
-    text-align: left;
+    display: inline;
     margin: 0;
     padding: 0;
     border: none;
@@ -209,6 +206,12 @@ a:hover {
 html[data-theme="dark"] .theme-toggle::before {
     -webkit-mask-image: url("../icons/moon.svg");
     mask-image: url("../icons/moon.svg");
+}
+
+/* 文字放在固定宽度的盒子里（比 LIGHT 略宽），LIGHT 与 DARK 的宽度差异不会让图标左右跳动 */
+.theme-toggle__label {
+    display: inline-block;
+    min-width: 4.5em;
 }
 
 header {
@@ -986,7 +989,6 @@ footer p {
     /* 手机上主题按钮只显示图标，并用透明伪元素扩大点按区域 */
     .theme-toggle {
         position: relative;
-        min-width: 0;
     }
 
     .theme-toggle__label {
