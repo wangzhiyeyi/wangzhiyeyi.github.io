@@ -254,9 +254,8 @@ h2 {
     margin-bottom: 1.15rem;
 }
 
-/* 中文校名：紧跟英文校名之后，缩小并淡化 */
+/* 中文校名：紧跟英文校名之后，字号与正文相同，仅颜色略淡 */
 .bio .cn-name {
-    font-size: 0.78em;
     color: var(--muted);
 }
 
