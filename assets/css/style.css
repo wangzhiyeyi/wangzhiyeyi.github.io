@@ -254,6 +254,17 @@ h2 {
     margin-bottom: 1.15rem;
 }
 
+/* 中文校名：紧跟英文校名之后，缩小并淡化 */
+.bio .cn-name {
+    font-size: 0.78em;
+    color: var(--muted);
+}
+
+/* 年份区间不拆行 */
+.bio .year-range {
+    white-space: nowrap;
+}
+
 .about-content {
     max-width: 42rem;
 }
