@@ -20,26 +20,19 @@ const PROFILE_LINKS = [
     }
 ];
 
-// 主题模式的显示名称；切换逻辑在 theme.js
-const THEME_LABELS = {
-    auto: 'Auto',
-    light: 'Light',
-    dark: 'Dark'
-};
-
-function syncThemeToggle() {
+// 主题切换按钮：只显示太阳或月亮图标，反映当前明暗；切换逻辑在 theme.js
+function bindThemeToggle() {
     const button = document.querySelector('.theme-toggle');
     if (!button || !window.siteTheme) return;
 
     const update = () => {
-        const label = THEME_LABELS[window.siteTheme.mode];
-        button.querySelector('.theme-toggle__label').textContent = label;
-        button.setAttribute('aria-label', 'Theme: ' + label + '. Switch theme');
-        button.title = 'Theme: ' + label;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        button.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
     };
 
     button.addEventListener('click', () => {
-        window.siteTheme.cycle();
+        window.siteTheme.toggle();
         update();
     });
     update();
@@ -68,8 +61,8 @@ function renderHeader() {
         `<span class="profile-item profile-item--${item.key}"><span class="profile-sep" aria-hidden="true">&middot;</span><a class="profile-link profile-link--${item.key}" href="${item.url}" target="_blank" rel="noopener" title="${item.label}" aria-label="${item.label}"><span>${item.label}</span></a></span>`
     )).join('');
 
-    // 主题切换按钮：图标反映当前明暗，文字表示当前模式
-    const themeHtml = '<span class="profile-item profile-item--theme"><span class="profile-sep" aria-hidden="true">&middot;</span><button type="button" class="theme-toggle"><span class="theme-toggle__label">Auto</span></button></span>';
+    // 主题切换按钮：太阳或月亮图标
+    const themeHtml = '<span class="profile-item profile-item--theme"><button type="button" class="theme-toggle" aria-label="Switch theme"></button></span>';
 
     headerContainer.innerHTML = `
         <h1><a href="${root}index.html">Zhi WANG (王治)</a></h1>
@@ -79,7 +72,7 @@ function renderHeader() {
         </nav>
     `;
 
-    syncThemeToggle();
+    bindThemeToggle();
 }
 
 // 脚本紧跟在 </header> 之后同步执行，首屏绘制前页头即已就位

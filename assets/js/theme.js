@@ -14,12 +14,25 @@
         // 隐私模式下本地存储不可用，退回自动模式
     }
 
-    function apply() {
+    // 自动模式在当前时刻的明暗
+    function autoIsDark() {
         var hour = new Date().getHours();
-        var isDark = mode === 'dark'
-            || (mode === 'auto' && (hour >= DARK_FROM_HOUR || hour < DARK_UNTIL_HOUR));
+        return hour >= DARK_FROM_HOUR || hour < DARK_UNTIL_HOUR;
+    }
+
+    function apply() {
+        var isDark = mode === 'dark' || (mode === 'auto' && autoIsDark());
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme-mode', mode);
+    }
+
+    // 尝试保存选择；存不下时本次浏览仍然生效，刷新后回到自动模式
+    function save() {
+        try {
+            localStorage.setItem(STORAGE_KEY, mode);
+        } catch (error) {
+            // 隐私模式下本地存储不可用
+        }
     }
 
     apply();
@@ -34,14 +47,11 @@
         get mode() {
             return mode;
         },
-        // 依次切换 auto → light → dark → auto
-        cycle: function () {
-            mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
-            try {
-                localStorage.setItem(STORAGE_KEY, mode);
-            } catch (error) {
-                // 存不下来也照常切换，只是刷新后回到自动模式
-            }
+        // 在明暗之间切换；如果切换后的明暗与自动模式当前的结果一致，就回到自动模式
+        toggle: function () {
+            var nextIsDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+            mode = nextIsDark === autoIsDark() ? 'auto' : (nextIsDark ? 'dark' : 'light');
+            save();
             apply();
         }
     };
