@@ -170,9 +170,12 @@ a:hover {
     mask: url("../icons/google-scholar.svg") center / contain no-repeat;
 }
 
-/* 主题切换按钮：太阳或月亮图标 + 当前明暗的文字，字体规格与档案链接一致 */
+/* 主题切换按钮：太阳或月亮图标 + 当前明暗的文字，字体规格与档案链接一致。
+   LIGHT 比 DARK 宽：按钮取较宽者的最小宽度、文字靠左，切换时图标不会左右跳动 */
 .theme-toggle {
-    display: inline;
+    display: inline-block;
+    min-width: 3.85rem;
+    text-align: left;
     margin: 0;
     padding: 0;
     border: none;
@@ -983,6 +986,7 @@ footer p {
     /* 手机上主题按钮只显示图标，并用透明伪元素扩大点按区域 */
     .theme-toggle {
         position: relative;
+        min-width: 0;
     }
 
     .theme-toggle__label {
