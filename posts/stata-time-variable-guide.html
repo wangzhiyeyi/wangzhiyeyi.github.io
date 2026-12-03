@@ -25,7 +25,7 @@
                 <h1>Stata时间变量处理指南</h1>
                 
                 <p class="article-info">
-                    <span>Published: Loading...</span> | 
+                    <span>Posted: Loading...</span> | 
                     <span>Category: Loading...</span>
                 </p>
 
@@ -215,7 +215,7 @@ gen is_two_equal = (datetime_ymd_double == date_ymdclock_double2) // 结果为0
                 .then(data => {
                     const article = data.articles.find(a => a.id === articleId);
                     if (article) {
-                        document.querySelector('.article-info span:first-child').textContent = 'Published: ' + article.publishedDate;
+                        document.querySelector('.article-info span:first-child').textContent = 'Posted: ' + article.publishedDate;
                         document.querySelector('.article-info span:last-child').textContent = 'Category: ' + article.category;
                     }
                 })

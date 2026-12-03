@@ -25,7 +25,7 @@
                 <h1>投资者问答数据（CSMAR vs. CNRDS）质量评估分析报告</h1>
                 
                 <p class="article-info">
-                    <span>Published: Loading...</span> | 
+                    <span>Posted: Loading...</span> | 
                     <span>Category: Loading...</span>
                 </p>
 
@@ -157,7 +157,7 @@
                 .then(data => {
                     const article = data.articles.find(a => a.id === articleId);
                     if (article) {
-                        document.querySelector('.article-info span:first-child').textContent = 'Published: ' + article.publishedDate;
+                        document.querySelector('.article-info span:first-child').textContent = 'Posted: ' + article.publishedDate;
                         document.querySelector('.article-info span:last-child').textContent = 'Category: ' + article.category;
                     }
                 })

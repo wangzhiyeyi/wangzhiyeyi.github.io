@@ -44,7 +44,7 @@ async function renderArticleList() {
             <h3 class="article-title">
                 <a href="${article.filename}" class="article-link">${article.title}</a>
             </h3>
-            <p class="article-meta">Published: ${article.publishedDate} | Category: ${article.category}</p>
+            <p class="article-meta">Posted: ${article.publishedDate} | Category: ${article.category}</p>
             <p class="article-excerpt">${article.excerpt}</p>
         </li>
     `).join('');
@@ -65,7 +65,7 @@ async function updateArticleInfo() {
             // 更新发布日期和类别
             const spans = infoElement.querySelectorAll('span');
             if (spans.length >= 2) {
-                spans[0].innerHTML = `Published: ${article.publishedDate}`;
+                spans[0].innerHTML = `Posted: ${article.publishedDate}`;
                 spans[1].textContent = `Category: ${article.category}`;
             }
         }
