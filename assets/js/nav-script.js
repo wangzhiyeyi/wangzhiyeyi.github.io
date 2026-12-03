@@ -20,6 +20,31 @@ const PROFILE_LINKS = [
     }
 ];
 
+// 主题模式的显示名称；切换逻辑在 theme.js
+const THEME_LABELS = {
+    auto: 'Auto',
+    light: 'Light',
+    dark: 'Dark'
+};
+
+function syncThemeToggle() {
+    const button = document.querySelector('.theme-toggle');
+    if (!button || !window.siteTheme) return;
+
+    const update = () => {
+        const label = THEME_LABELS[window.siteTheme.mode];
+        button.querySelector('.theme-toggle__label').textContent = label;
+        button.setAttribute('aria-label', 'Theme: ' + label + '. Switch theme');
+        button.title = 'Theme: ' + label;
+    };
+
+    button.addEventListener('click', () => {
+        window.siteTheme.cycle();
+        update();
+    });
+    update();
+}
+
 function renderHeader() {
     const headerContainer = document.querySelector('header > .container');
     if (!headerContainer) return;
@@ -43,13 +68,18 @@ function renderHeader() {
         `<span class="profile-item profile-item--${item.key}"><span class="profile-sep" aria-hidden="true">&middot;</span><a class="profile-link profile-link--${item.key}" href="${item.url}" target="_blank" rel="noopener" title="${item.label}" aria-label="${item.label}"><span>${item.label}</span></a></span>`
     )).join('');
 
+    // 主题切换按钮：图标反映当前明暗，文字表示当前模式
+    const themeHtml = '<span class="profile-item profile-item--theme"><span class="profile-sep" aria-hidden="true">&middot;</span><button type="button" class="theme-toggle"><span class="theme-toggle__label">Auto</span></button></span>';
+
     headerContainer.innerHTML = `
         <h1><a href="${root}index.html">Zhi WANG (王治)</a></h1>
-        <div class="header-meta"><p class="subtitle">Ph.D. in Accounting</p>${profileHtml}</div>
+        <div class="header-meta"><p class="subtitle">Ph.D. in Accounting</p>${profileHtml}${themeHtml}</div>
         <nav aria-label="Main">
             <ul>${navHtml}</ul>
         </nav>
     `;
+
+    syncThemeToggle();
 }
 
 // 脚本紧跟在 </header> 之后同步执行，首屏绘制前页头即已就位
