@@ -20,15 +20,17 @@ const PROFILE_LINKS = [
     }
 ];
 
-// 主题切换按钮：只显示太阳或月亮图标，反映当前明暗；切换逻辑在 theme.js
+// 主题切换按钮：太阳或月亮图标 + 表示当前明暗的文字；切换逻辑在 theme.js
 function bindThemeToggle() {
     const button = document.querySelector('.theme-toggle');
     if (!button || !window.siteTheme) return;
 
     const update = () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-        button.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+        const label = isDark ? 'Dark' : 'Light';
+        button.querySelector('.theme-toggle__label').textContent = label;
+        button.setAttribute('aria-label', 'Theme: ' + label + '. Switch theme');
+        button.title = 'Theme: ' + label;
     };
 
     button.addEventListener('click', () => {
@@ -61,8 +63,8 @@ function renderHeader() {
         `<span class="profile-item profile-item--${item.key}"><span class="profile-sep" aria-hidden="true">&middot;</span><a class="profile-link profile-link--${item.key}" href="${item.url}" target="_blank" rel="noopener" title="${item.label}" aria-label="${item.label}"><span>${item.label}</span></a></span>`
     )).join('');
 
-    // 主题切换按钮：太阳或月亮图标
-    const themeHtml = '<span class="profile-item profile-item--theme"><button type="button" class="theme-toggle" aria-label="Switch theme"></button></span>';
+    // 主题切换按钮：太阳或月亮图标 + 文字
+    const themeHtml = '<span class="profile-item profile-item--theme"><button type="button" class="theme-toggle"><span class="theme-toggle__label">Dark</span></button></span>';
 
     headerContainer.innerHTML = `
         <h1><a href="${root}index.html">Zhi WANG (王治)</a></h1>

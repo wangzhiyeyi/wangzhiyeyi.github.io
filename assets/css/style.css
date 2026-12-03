@@ -170,7 +170,7 @@ a:hover {
     mask: url("../icons/google-scholar.svg") center / contain no-repeat;
 }
 
-/* 主题切换按钮：只显示太阳或月亮图标，颜色与档案链接一致 */
+/* 主题切换按钮：太阳或月亮图标 + 当前明暗的文字，字体规格与档案链接一致 */
 .theme-toggle {
     display: inline;
     margin: 0;
@@ -178,8 +178,11 @@ a:hover {
     border: none;
     background: none;
     cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
     color: inherit;
-    vertical-align: baseline;
+    white-space: nowrap;
     transition: color 0.15s ease;
 }
 
@@ -187,12 +190,13 @@ a:hover {
     color: var(--ink);
 }
 
-/* 图标为行内块；在行内排版中让图标中心落在基线上方 0.36em，与文字标签的图标对齐 */
+/* 图标为行内块；让图标中心落在基线上方 0.36em，与档案链接的图标对齐 */
 .theme-toggle::before {
     content: "";
     display: inline-block;
     width: 0.8rem;
     height: 0.8rem;
+    margin-right: 0.4em;
     background-color: currentColor;
     vertical-align: calc(0.36em - 0.4rem);
     -webkit-mask: url("../icons/sun.svg") center / contain no-repeat;
@@ -852,16 +856,11 @@ footer p {
         grid-row: 2;
     }
 
-    /* 主题切换放在第二行最右侧，与导航的右缘对齐；按钮没有文字，按行高垂直居中。
-       上内边距与副标题的上边距相同，抵消它对行高的影响，使图标与同行的文字图标齐平 */
+    /* 主题切换放在第二行最右侧，与导航的右缘对齐；与同行元素一样按基线对齐 */
     header .profile-item--theme {
         grid-column: 4;
         grid-row: 2;
         justify-self: end;
-        align-self: center;
-        display: flex;
-        align-items: center;
-        padding-top: 0.15rem;
     }
 
     header nav {
@@ -981,9 +980,13 @@ footer p {
         grid-area: theme;
     }
 
-    /* 手机上主题按钮与彩色图标同样大小，并用透明伪元素扩大点按区域 */
+    /* 手机上主题按钮只显示图标，并用透明伪元素扩大点按区域 */
     .theme-toggle {
         position: relative;
+    }
+
+    .theme-toggle__label {
+        display: none;
     }
 
     .theme-toggle::before {
