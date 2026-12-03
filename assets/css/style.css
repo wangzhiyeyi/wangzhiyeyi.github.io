@@ -314,6 +314,21 @@ section + section {
     border-top: 1px solid var(--rule);
 }
 
+/* 页头吸顶（641px 以上）时会盖住锚点目标的顶部（如点击导航的 About）：
+   让锚点滚动停在页头下方约 16px 处。手机上页头不吸顶，不需要留白 */
+@media (min-width: 641px) {
+    section[id] {
+        scroll-margin-top: 7rem;
+    }
+}
+
+/* 平板宽度下页头多一行，更高 */
+@media (min-width: 641px) and (max-width: 899px) {
+    section[id] {
+        scroll-margin-top: 9.75rem;
+    }
+}
+
 h2 {
     font-size: 1.55rem;
     margin: 0 0 1.5rem;
